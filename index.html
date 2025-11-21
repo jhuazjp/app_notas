@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Bloc de Notas - Recordatorios</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">📝 Mi Bloc de Notas</h1>
+                <p class="subtitle">Organiza tus recordatorios y tareas</p>
+            </div>
+            <div class="header-stats">
+                <span class="stat-item">
+                    Total: <span id="totalCount">0</span>
+                </span>
+                <span class="stat-item">
+                    Completadas: <span id="completedCount">0</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Add Note Section -->
+        <section class="add-note-section">
+            <div class="form-group">
+                <textarea id="noteInput" class="note-textarea" placeholder="¿Qué necesitas recordar?"></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="date" id="fechaInput" class="form-input" placeholder="Fecha">
+                </div>
+                <div class="form-group">
+                    <input type="time" id="horaInput" class="form-input" placeholder="Hora">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="lugarInput" class="form-input" placeholder="Lugar (opcional)">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button id="addNoteButton" class="btn btn-primary">+ Agregar Nota</button>
+                <button id="clearAllButton" class="btn btn-secondary">Limpiar Todo</button>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="pending">Pendientes</button>
+            <button class="filter-btn" data-filter="completed">Completadas</button>
+            <button class="filter-btn" data-filter="today">Hoy</button>
+        </section>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar notas...">
+        </div>
+
+        <!-- Notes List -->
+        <section class="notes-container">
+            <div id="emptyState" class="empty-state">
+                <p>📭 No hay notas aún. ¡Crea una para comenzar!</p>
+            </div>
+            <ul id="notesList" class="notes-list"></ul>
+        </section>
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+</html>
